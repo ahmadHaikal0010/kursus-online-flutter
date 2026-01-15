@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:khursus_online/models/CourseModel.dart';
+import 'package:khursus_online/models/EnrollmentModel.dart';
 import 'package:khursus_online/services/course_service.dart';
+import 'package:khursus_online/services/enrollment_service.dart';
+import 'package:khursus_online/services/user_service.dart';
 
 class CourseListScreen extends StatefulWidget {
   const CourseListScreen({super.key});
@@ -12,22 +15,74 @@ class CourseListScreen extends StatefulWidget {
 
 class _CourseListScreenState extends State<CourseListScreen> {
   List<Course> _courses = [];
+  Set<String> _enrolledCourseIds = {};
   bool _isLoading = true;
   final Color primaryColor = const Color(0xFF484B9F);
 
   @override
   void initState() {
     super.initState();
-    _fetchCourses();
+    _loadData();
   }
 
-  Future<void> _fetchCourses() async {
+  Future<void> _loadData() async {
+    if (!mounted) return;
     setState(() => _isLoading = true);
-    final courses = await CourseService.getCourses();
-    setState(() {
-      _courses = courses;
-      _isLoading = false;
-    });
+    
+    try {
+      final courses = await CourseService.getCourses();
+      final userData = await UserService.getProfile();
+      
+      Set<String> enrolledIds = {};
+      if (userData.success && userData.data != null) {
+        final userId = userData.data['id'].toString();
+        final enrollments = await EnrollmentService.getUserEnrollments(userId);
+        enrolledIds = enrollments.map((e) => e.courseId).toSet();
+      }
+
+      if (mounted) {
+        setState(() {
+          _courses = courses;
+          _enrolledCourseIds = enrolledIds;
+          _isLoading = false;
+        });
+      }
+    } catch (e) {
+      print("Error loading data: $e");
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+    }
+  }
+
+  Future<void> _enroll(String courseId) async {
+    final userData = await UserService.getProfile();
+    if (!userData.success || userData.data == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Please login first")),
+      );
+      return;
+    }
+
+    final userId = userData.data['id'].toString();
+    final success = await EnrollmentService.enrollCourse(userId, courseId);
+
+    if (success) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Enrolled successfully!"),
+          backgroundColor: Colors.green,
+        ),
+      );
+      _loadData(); 
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Enrollment failed or already enrolled"),
+          backgroundColor: Colors.red,
+        ),
+      );
+    }
   }
 
   @override
@@ -37,7 +92,7 @@ class _CourseListScreenState extends State<CourseListScreen> {
     }
 
     return RefreshIndicator(
-      onRefresh: _fetchCourses,
+      onRefresh: _loadData,
       child: _courses.isEmpty
           ? Center(
               child: Text(
@@ -50,6 +105,8 @@ class _CourseListScreenState extends State<CourseListScreen> {
               itemCount: _courses.length,
               itemBuilder: (context, index) {
                 final course = _courses[index];
+                final isEnrolled = _enrolledCourseIds.contains(course.id);
+
                 return Container(
                   margin: const EdgeInsets.only(bottom: 16),
                   decoration: BoxDecoration(
@@ -116,23 +173,32 @@ class _CourseListScreenState extends State<CourseListScreen> {
                         SizedBox(
                           width: double.infinity,
                           child: ElevatedButton(
-                            onPressed: () {
-                              // Action for joining or viewing details
-                            },
+                            onPressed: isEnrolled ? null : () => _enroll(course.id),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: primaryColor,
+                              backgroundColor: isEnrolled ? Colors.green : primaryColor,
                               foregroundColor: Colors.white,
+                              disabledBackgroundColor: Colors.green.withOpacity(0.6),
+                              disabledForegroundColor: Colors.white,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               elevation: 0,
                               padding: const EdgeInsets.symmetric(vertical: 12),
                             ),
-                            child: Text(
-                              "Enroll Now",
-                              style: GoogleFonts.poppins(
-                                fontWeight: FontWeight.w600,
-                              ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                if (isEnrolled) ...[
+                                  const Icon(Icons.check_circle_outline, size: 18),
+                                  const SizedBox(width: 8),
+                                ],
+                                Text(
+                                  isEnrolled ? "Enrolled" : "Enroll Now",
+                                  style: GoogleFonts.poppins(
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
