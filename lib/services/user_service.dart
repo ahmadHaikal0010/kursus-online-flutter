@@ -4,20 +4,19 @@ import 'package:khursus_online/models/ModelUser.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class UserService {
-  
-  static const String baseUrl = 'http://10.0.2.2:8080';
+  static const String baseUrl = 'http://10.174.197.253:8080';
 
   // REGISTER
-  static Future<ModelUser> register(String name, String email, String password) async {
+  static Future<ModelUser> register(
+    String name,
+    String email,
+    String password,
+  ) async {
     try {
       final response = await http.post(
         Uri.parse('$baseUrl/register'),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'name': name,
-          'email': email,
-          'password': password,
-        }),
+        body: jsonEncode({'name': name, 'email': email, 'password': password}),
       );
       return ModelUser.fromJson(jsonDecode(response.body), response.statusCode);
     } catch (e) {
@@ -34,12 +33,15 @@ class UserService {
         body: jsonEncode({'email': email, 'password': password}),
       );
 
-      final result = ModelUser.fromJson(jsonDecode(response.body), response.statusCode);
-      
+      final result = ModelUser.fromJson(
+        jsonDecode(response.body),
+        response.statusCode,
+      );
+
       if (result.success && result.token != null) {
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString('token', result.token!);
-        
+
         if (result.role != null) {
           await prefs.setString('role', result.role!);
         }
@@ -55,7 +57,7 @@ class UserService {
     try {
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('token');
-      
+
       final response = await http.get(
         Uri.parse('$baseUrl/profile'),
         headers: {
@@ -68,13 +70,13 @@ class UserService {
       return ModelUser(success: false, message: 'Error: $e');
     }
   }
-  
+
   // ADMIN DASHBOARD DATA
   static Future<ModelUser> getAdminData() async {
     try {
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('token');
-      
+
       final response = await http.get(
         Uri.parse('$baseUrl/admin-dashboard'),
         headers: {
@@ -88,8 +90,12 @@ class UserService {
     }
   }
 
-  // UPDATE PROFILE 
-  static Future<ModelUser> updateProfile(String name, String email, String password) async {
+  // UPDATE PROFILE
+  static Future<ModelUser> updateProfile(
+    String name,
+    String email,
+    String password,
+  ) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('token');
@@ -100,11 +106,7 @@ class UserService {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',
         },
-        body: jsonEncode({
-          'name': name,
-          'email': email,
-          'password': password 
-        })
+        body: jsonEncode({'name': name, 'email': email, 'password': password}),
       );
       return ModelUser.fromJson(jsonDecode(response.body), response.statusCode);
     } catch (e) {

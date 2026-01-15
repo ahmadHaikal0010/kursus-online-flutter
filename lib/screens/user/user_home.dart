@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:khursus_online/screens/profile.dart';
+import 'package:khursus_online/screens/user/course_list_screen.dart';
 
 
 class UserHomeScreen extends StatefulWidget {
@@ -17,7 +18,7 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
   final Color scaffoldColor = const Color(0xFFF5F6F9);
 
   final List<Widget> _pages = [
-    const Center(child: Text("Halaman Find Course")),
+    const CourseListScreen(),
     const Center(child: Text("Halaman My Learning")),
     const Center(child: Text("Halaman Reviews Course")),
     const ProfileScreen(),
