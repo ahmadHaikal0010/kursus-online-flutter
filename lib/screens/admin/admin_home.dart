@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:khursus_online/screens/admin/enrollment.dart';
 import 'package:khursus_online/screens/admin/manage_courses.dart';
-import 'package:khursus_online/screens/profile.dart'; // Pastikan ini mengarah ke file profile yang benar
+import 'package:khursus_online/screens/admin/enrolled_students_screen.dart';
+import 'package:khursus_online/screens/profile.dart';
 
 class AdminHomeScreen extends StatefulWidget {
   const AdminHomeScreen({super.key});
@@ -14,13 +15,10 @@ class AdminHomeScreen extends StatefulWidget {
 class _AdminHomeScreenState extends State<AdminHomeScreen> {
   int _selectedIndex = 0;
 
-  // Warna Utama
   final Color primaryColor = const Color(0xFF484B9F);
   final Color scaffoldColor = const Color(0xFFF5F6F9);
 
-  // Daftar Halaman Admin (Sekarang ada 4)
   final List<Widget> _pages = [
-    // Index 0: CRUD Course
     const ManageCoursesScreen(),
 
     // Index 1: Enrolled Course
@@ -28,8 +26,6 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
 
     // Index 2: Reviews (BARU)
     const Center(child: Text("Halaman User Reviews")),
-
-    // Index 3: Profile Admin
     const ProfileScreen(),
   ];
 
@@ -43,8 +39,6 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: scaffoldColor,
-
-      // AppBar Dinamis (Hilang saat di halaman Profile / Index 3)
       appBar: _selectedIndex == 3
           ? null
           : AppBar(
@@ -60,10 +54,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
               centerTitle: true,
               automaticallyImplyLeading: false,
             ),
-
       body: _pages[_selectedIndex],
-
-      // === CUSTOM NAVBAR MELENGKUNG (ADMIN VERSION) ===
       bottomNavigationBar: Container(
         height: 90,
         decoration: BoxDecoration(
@@ -84,16 +75,9 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            // Menu 1: Courses
             _buildNavItem(0, Icons.library_books_rounded, "Courses"),
-
-            // Menu 2: Students
             _buildNavItem(1, Icons.people_alt_rounded, "Students"),
-
-            // Menu 3: Reviews (BARU)
             _buildNavItem(2, Icons.reviews_rounded, "Reviews"),
-
-            // Menu 4: Profile
             _buildNavItem(3, Icons.person_rounded, "Profile"),
           ],
         ),
@@ -101,7 +85,6 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
     );
   }
 
-  // Widget Item Navigasi (Kapsul)
   Widget _buildNavItem(int index, IconData icon, String label) {
     bool isSelected = _selectedIndex == index;
 
@@ -110,7 +93,6 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
-
         width: isSelected ? 105 : 55,
         height: 50,
         padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -145,7 +127,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                   style: GoogleFonts.poppins(
                     color: Colors.white,
                     fontWeight: FontWeight.w600,
-                    fontSize: 12, // Font diperkecil sedikit agar muat
+                    fontSize: 12,
                   ),
                 ),
               ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart'; // Wajib ada untuk ambil ID user
 import 'package:khursus_online/models/CourseModel.dart';
+import 'package:khursus_online/models/EnrollmentModel.dart';
 import 'package:khursus_online/services/course_service.dart';
 import 'package:khursus_online/services/enrollment_service.dart'; // Pastikan ini sudah dibuat
 
@@ -14,6 +15,7 @@ class CourseListScreen extends StatefulWidget {
 
 class _CourseListScreenState extends State<CourseListScreen> {
   List<Course> _courses = [];
+  Set<String> _enrolledCourseIds = {};
   bool _isLoading = true;
   
   // Menandai course mana yang sedang loading (spinner di tombol)
