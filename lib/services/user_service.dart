@@ -4,9 +4,8 @@ import 'package:khursus_online/models/ModelUser.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class UserService {
-  static const String baseUrl = 'http://10.174.197.253:8080';
+  static const String baseUrl = 'http://192.168.1.3:8080';
 
-  // REGISTER
   static Future<ModelUser> register(
     String name,
     String email,
@@ -24,7 +23,6 @@ class UserService {
     }
   }
 
-  // LOGIN
   static Future<ModelUser> login(String email, String password) async {
     try {
       final response = await http.post(
@@ -38,12 +36,24 @@ class UserService {
         response.statusCode,
       );
 
-      if (result.success && result.token != null) {
+      if (result.success) {
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setString('token', result.token!);
+
+        if (result.token != null) {
+          await prefs.setString('token', result.token!);
+        }
 
         if (result.role != null) {
           await prefs.setString('role', result.role!);
+        }
+
+        if (result.id != null) {
+          await prefs.setString('user_id', result.id!);
+          print("Login Sukses. ID Disimpan: ${result.id}");
+        } else {
+          print(
+            "Warning: Login sukses tapi ID user tidak ditemukan di response.",
+          );
         }
       }
       return result;

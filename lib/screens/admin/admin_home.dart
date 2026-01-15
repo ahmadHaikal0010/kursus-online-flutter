@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:khursus_online/screens/admin/enrollment.dart';
 import 'package:khursus_online/screens/admin/manage_courses.dart';
 import 'package:khursus_online/screens/profile.dart'; // Pastikan ini mengarah ke file profile yang benar
 
@@ -23,7 +24,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
     const ManageCoursesScreen(),
 
     // Index 1: Enrolled Course
-    const Center(child: Text("Halaman Enrolled Students")),
+    const AdminEnrollmentScreen(),
 
     // Index 2: Reviews (BARU)
     const Center(child: Text("Halaman User Reviews")),
@@ -160,7 +161,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
       case 0:
         return 'Manage Courses';
       case 1:
-        return 'Enrolled Students';
+        return 'All Enrolled Students';
       case 2:
         return 'Course Reviews'; // Judul Baru
       case 3:

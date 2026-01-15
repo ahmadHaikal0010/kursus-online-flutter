@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:khursus_online/screens/profile.dart';
 import 'package:khursus_online/screens/user/course_list_screen.dart';
+import 'package:khursus_online/screens/user/enrollment.dart';
 
 
 class UserHomeScreen extends StatefulWidget {
@@ -19,7 +20,7 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
 
   final List<Widget> _pages = [
     const CourseListScreen(),
-    const Center(child: Text("Halaman My Learning")),
+    const MyCoursesScreen(),
     const Center(child: Text("Halaman Reviews Course")),
     const ProfileScreen(),
   ];

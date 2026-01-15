@@ -3,8 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:khursus_online/models/CourseModel.dart';
 
 class CourseService {
-  // Menggunakan IP dari user_service tapi port 3000 sesuai input backend
-  static const String baseUrl = 'http://10.174.197.253:3000/api/courses';
+  static const String baseUrl = 'http://192.168.1.3:3000/api/courses';
 
   // GET ALL COURSES
   static Future<List<Course>> getCourses() async {
@@ -60,6 +59,23 @@ class CourseService {
       return response.statusCode == 200;
     } catch (e) {
       return false;
+    }
+  }
+
+  static Future<Course> getCourseById(String id) async {
+    try {
+      final response = await http.get(Uri.parse('$baseUrl/$id'));
+
+      if (response.statusCode == 200) {
+        
+        return Course.fromJson(json.decode(response.body));
+      } else if (response.statusCode == 404) {
+        throw Exception('Course not found');
+      } else {
+        throw Exception('Failed to load course detail: ${response.statusCode}');
+      }
+    } catch (e) {
+      throw Exception('Error connecting to Course Service: $e');
     }
   }
 }
