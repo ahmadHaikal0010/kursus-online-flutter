@@ -3,8 +3,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:khursus_online/screens/profile.dart';
 import 'package:khursus_online/screens/user/course_list_screen.dart';
 import 'package:khursus_online/screens/user/my_learning_screen.dart';
-
-
 class UserHomeScreen extends StatefulWidget {
   const UserHomeScreen({super.key});
 
@@ -17,11 +15,16 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
   
   final Color primaryColor = const Color(0xFF484B9F); 
   final Color scaffoldColor = const Color(0xFFF5F6F9);
-
-  final List<Widget> _pages = [
-    const CourseListScreen(),
+  static final List<Widget> _pages = <Widget>[
+   
+    const CourseListScreen(), 
     const MyLearningScreen(),
-    const Center(child: Text("Halaman Reviews Course")),
+    const Scaffold(
+      body: Center(
+        child: Text("Pilih kursus di Home untuk melihat Review"),
+      ),
+    ),
+
     const ProfileScreen(),
   ];
 
@@ -30,11 +33,21 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
       _selectedIndex = index;
     });
   }
+  String _getTitle(int index) {
+    switch (index) {
+      case 0: return 'Discover';
+      case 1: return 'My Learning';
+      case 2: return 'Reviews Info';
+      case 3: return 'Profile';
+      default: return 'Dashboard';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: scaffoldColor,
+    
       appBar: _selectedIndex == 3 
           ? null 
           : AppBar(
@@ -49,6 +62,7 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
             ),
             
       body: _pages[_selectedIndex],
+      
       bottomNavigationBar: Container(
         height: 90, 
         decoration: BoxDecoration(
@@ -109,7 +123,7 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
             Icon(
               icon,
               color: isSelected ? Colors.white : Colors.grey,
-              size: 24, // Ukuran icon sedikit disesuaikan
+              size: 24, 
             ),
             
             if (isSelected) ...[
@@ -131,15 +145,5 @@ class _UserHomeScreenState extends State<UserHomeScreen> {
         ),
       ),
     );
-  }
-
-  String _getTitle(int index) {
-    switch (index) {
-      case 0: return 'Discover';
-      case 1: return 'My Learning';
-      case 2: return 'Reviews';
-      case 3: return 'Profile';
-      default: return 'Dashboard';
-    }
   }
 }
