@@ -186,8 +186,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     isPassword: true,
                   ),
                   
-                  // Lupa Password (Opsional - Pemanis Tampilan)
-                 
+                  
+                  const SizedBox(height: 20),
                  
                   SizedBox(
                     width: double.infinity,

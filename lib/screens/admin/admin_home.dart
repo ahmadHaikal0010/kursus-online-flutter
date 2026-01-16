@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:khursus_online/screens/admin/list_review.dart';
 import 'package:khursus_online/screens/admin/manage_courses.dart';
 import 'package:khursus_online/screens/admin/enrolled_students_screen.dart';
 import 'package:khursus_online/screens/profile.dart';
@@ -20,7 +21,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
   final List<Widget> _pages = [
     const ManageCoursesScreen(),
     const EnrolledStudentsScreen(),
-    const Center(child: Text("Halaman User Reviews")),
+    const  AdminReviewsScreen(),
     const ProfileScreen(),
   ];
 

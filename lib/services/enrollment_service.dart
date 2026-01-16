@@ -4,7 +4,7 @@ import 'package:khursus_online/models/EnrollmentModel.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class EnrollmentService {
-  static const String baseUrl = 'http://10.174.197.253:3002/api/enrollments';
+  static const String baseUrl = 'http://192.168.18.176:3002/api/enrollments';
 
   static Future<bool> enrollCourse(String userId, String courseId) async {
     try {

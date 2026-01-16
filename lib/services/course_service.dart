@@ -4,7 +4,7 @@ import 'package:khursus_online/models/CourseModel.dart';
 
 class CourseService {
   // Menggunakan IP dari user_service tapi port 3000 sesuai input backend
-  static const String baseUrl = 'http://10.174.197.253:3000/api/courses';
+  static const String baseUrl = 'http://192.168.18.176:3000/api/courses';
 
   // GET ALL COURSES
   static Future<List<Course>> getCourses() async {
