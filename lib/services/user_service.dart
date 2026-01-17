@@ -4,7 +4,7 @@ import 'package:khursus_online/models/ModelUser.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class UserService {
-  static const String baseUrl = 'http://192.168.18.176:8080';
+  static const String baseUrl = 'http://10.174.197.253:8080';
 
   // REGISTER
   static Future<ModelUser> register(
